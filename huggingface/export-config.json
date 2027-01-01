@@ -4,6 +4,7 @@
   "source_files": [
     "AGENTS.md",
     "Accessible_Workspaces_Design_Checklist.md",
+    "Inclusive_Workplace_Design_Guide.md",
     "LICENSE",
     "NOTICE.md",
     "README.md",
@@ -20,11 +21,16 @@
     "Workspace_Review_and_Handover.md",
     "Terminology_Alignment.md",
     "Related_Double_FW_Guidance.md",
-    "NOTICE.md"
+    "NOTICE.md",
+    "Inclusive_Workplace_Design_Guide.md"
   ],
   "resource_files": [
     "workspace-finding.schema.json",
     "workspace-finding.example.json"
   ],
-  "approved_license_sha256": "718328364da5d7ba8e2fe2b00e16126f46714ef2d2e9d16b04cf2706d48142f1"
+  "approved_license_sha256": "718328364da5d7ba8e2fe2b00e16126f46714ef2d2e9d16b04cf2706d48142f1",
+  "repository_only_files": [
+    "Inclusive_Workplace_Design_Traceability.md",
+    "Inclusive_Workplace_Design_Validation.md"
+  ]
 }

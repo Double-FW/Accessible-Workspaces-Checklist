@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from export_huggingface import build
 from publish_huggingface import publish
-from workspace_hf_common import MANAGED,SOURCE,TARGET
+from workspace_hf_common import MANAGED,SOURCE,TARGET,WORKPLACE_GUIDE,TRACEABILITY,EDITORIAL_VALIDATION
 from huggingface_hub.errors import EntryNotFoundError
 
 class FakeHub:
@@ -44,7 +44,7 @@ class WorkspaceExport(unittest.TestCase):
         subprocess.run(['git','-C',str(self.root),'-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm','Fixture change'],check=True)
 
     def test_documents_preserve_full_source_and_draft_authority(self):
-        report=self.preview();self.assertEqual(7,report['documents'])
+        report=self.preview();self.assertEqual(8,report['documents'])
         for r in self.rows('documents.jsonl'):
             self.assertEqual((self.root/r['source_path']).read_text(),r['text']);self.assertIn('draft',json.loads(r['authority_context_json'])['qualification'].lower())
 
@@ -137,7 +137,7 @@ class WorkspaceExport(unittest.TestCase):
         name='new-guidance/deeper/extra.md';p=self.root/name;p.parent.mkdir(parents=True)
         p.write_text('---\nlicense: MIT\nstatus: editorial_guidance\n---\n\n# Reviewed guidance\n\nComplete source.\n')
         cfg=self.root/'huggingface/export-config.json';data=json.loads(cfg.read_text());data['source_files'].append(name);data['document_files'].append(name);cfg.write_text(json.dumps(data));self.commit()
-        result=self.preview();self.assertEqual(8,result['documents'])
+        result=self.preview();self.assertEqual(9,result['documents'])
         self.assertEqual(p.read_text(),next(r['text'] for r in self.rows('documents.jsonl') if r['source_path']==name))
 
     def test_invented_adoption_stops_export(self):
@@ -180,6 +180,35 @@ class WorkspaceExport(unittest.TestCase):
     def test_missing_record_resource_stops_export(self):
         (self.root/'workspace-finding.schema.json').unlink();self.commit()
         with self.assertRaisesRegex(ValueError,'committed regular file'):self.preview()
+
+    def test_guide_is_complete_and_editorial_references_are_not_exported(self):
+        self.preview()
+        rows=self.rows('documents.jsonl')
+        self.assertEqual((self.root/WORKPLACE_GUIDE).read_text(),next(r['text'] for r in rows if r['source_path']==WORKPLACE_GUIDE))
+        excluded={TRACEABILITY,EDITORIAL_VALIDATION}
+        for view in ('documents.jsonl','checklist_items.jsonl','record_resources.jsonl'):
+            self.assertFalse(excluded & {r['source_path'] for r in self.rows(view)})
+        provenance=json.loads((self.output/'provenance.json').read_text())
+        self.assertEqual(excluded,set(provenance['coverage']['repository_only_files']))
+        self.assertFalse(excluded & {r['path'] for r in provenance['manifest']})
+
+    def test_repository_only_reference_cannot_be_exported(self):
+        cfg=self.root/'huggingface/export-config.json';data=json.loads(cfg.read_text())
+        data['source_files'].append(TRACEABILITY);data['document_files'].append(TRACEABILITY)
+        cfg.write_text(json.dumps(data));self.commit()
+        with self.assertRaisesRegex(ValueError,'must not be exported'):self.preview()
+
+    def test_repository_only_reference_cannot_be_missing(self):
+        (self.root/EDITORIAL_VALIDATION).unlink();self.commit()
+        with self.assertRaisesRegex(ValueError,'committed regular file'):self.preview()
+
+    def test_guide_missing_aw_heading_fails_validation(self):
+        p=self.root/WORKPLACE_GUIDE;p.write_text(p.read_text().replace('#### AW-21:', '#### AW-99:',1));self.commit()
+        with self.assertRaisesRegex(ValueError,'ordered AW identifier'):self.preview()
+
+    def test_traceability_changed_original_prompt_fails_validation(self):
+        p=self.root/TRACEABILITY;p.write_text(p.read_text().replace('**Original prompt (verbatim):** Send an accessible','**Original prompt (verbatim):** Send a different',1));self.commit()
+        with self.assertRaisesRegex(ValueError,'original prompts differ'):self.preview()
 
 class PublicSourceCheck(unittest.TestCase):
     def test_uses_workflow_github_token_for_github_request(self):

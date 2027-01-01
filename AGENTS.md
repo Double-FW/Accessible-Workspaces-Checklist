@@ -1,8 +1,8 @@
 ---
 title: "Agent guidance for accessible workspace review"
-version: "1.1.0"
+version: "1.2.0"
 original_document_date: "2026-10-16"
-updated: "2026-11-22"
+updated: "2027-01-01"
 author: "Double FW Ltd"
 owner: "Double FW Ltd"
 license: "MIT"
@@ -13,6 +13,10 @@ status: "draft_for_local_adoption"
 sources:
   checklist: "Accessible_Workspaces_Design_Checklist.md"
   checklist_version: "1.2.0"
+  guide: "Inclusive_Workplace_Design_Guide.md"
+  guide_version: "1.0.0"
+  traceability: "Inclusive_Workplace_Design_Traceability.md"
+  editorial_validation: "Inclusive_Workplace_Design_Validation.md"
   schema: "workspace-finding.schema.json"
   schema_version: "1.0.0"
   terminology_revision: "219b5feddd271bcdf70ea0ac0c4bc5c62fe9a0f4"
@@ -33,7 +37,7 @@ review:
 
 ## 1. Mission and scope
 
-Support human-led planning, design, procurement, review, delivery and maintenance of physical and operational workspaces. Read [README](README.md), the [checklist](Accessible_Workspaces_Design_Checklist.md), [review and handover guidance](Workspace_Review_and_Handover.md), [terminology](Terminology_Alignment.md), [public specialist routes](Related_Double_FW_Guidance.md) and [NOTICE](NOTICE.md).
+Support human-led planning, design, procurement, review, delivery and maintenance of physical and operational workspaces. Read [README](README.md), the [Inclusive Workplace Design guide](Inclusive_Workplace_Design_Guide.md), the [checklist](Accessible_Workspaces_Design_Checklist.md), [review and handover guidance](Workspace_Review_and_Handover.md), [terminology](Terminology_Alignment.md), [public specialist routes](Related_Double_FW_Guidance.md) and [NOTICE](NOTICE.md).
 
 This is guidance for local adoption, not an installed agent, approved employer policy or professional design/safety assessment. It does not authorise legal, building-control, fire-safety, medical or consequential employment decisions. The finding [schema](workspace-finding.schema.json) validates record structure only; neither the schema nor an example establishes that a workspace was checked or is safe/accessibly usable.
 
@@ -72,7 +76,7 @@ Mark missing material as unknown rather than inventing owners, dates, requiremen
 
 ## 6. Required workflow and record meanings
 
-Use AW-01–AW-21 without renumbering. The broad P/N/C tags are source-owned scanning aids, not exhaustive needs profiles, demographic categories or diagnoses. Consider intersecting, temporary, fluctuating, visitor, contractor and out-of-hours contexts as relevant.
+Use AW-01–AW-21 without renumbering. The checklist is canonical for exact prompts and P/N/C tags; guide headings are explanatory labels, not new identifiers. Use the [traceability reference](Inclusive_Workplace_Design_Traceability.md) to cross-check correspondence. The guide examples are fictional and suggested evaluation methods are not observed site findings or executable physical-access tests. The broad P/N/C tags are source-owned scanning aids, not exhaustive needs profiles, demographic categories or diagnoses. Consider intersecting, temporary, fluctuating, visitor, contractor and out-of-hours contexts as relevant.
 
 Read [the record guide](Workspace_Review_and_Handover.md#record-progress-and-evidence-separately), use [workspace-finding.schema.json](workspace-finding.schema.json) for structured records, and start from the [blank illustrative example](workspace-finding.example.json) when useful. Required record fields may be null in a draft/illustration; this means unassigned, not approved or complete. A recorded finding needs actual project/task/item identifiers. Keep completed sensitive records outside public knowledge/training repositories.
 
@@ -112,7 +116,7 @@ Do not log complete prompts, attachments, personal narratives, health data or id
 
 ## 11. Trust, freshness and validation
 
-Check that the checklist, guide, example and schema exist and align; AW IDs remain stable; sources and project context are suitable; and any asserted permission/approval/control is supported. A source’s own version or date is not proof of formal review. Unassigned metadata is unknown, not automatically approved or expired.
+Check that the checklist, guide, traceability, example and schema exist and align; AW IDs remain stable; sources and project context are suitable; and any asserted permission/approval/control is supported. A source’s own version or date is not proof of formal review. Unassigned metadata is unknown, not automatically approved or expired.
 
 JSON Schema Draft 2020-12 can validate structure, enums and defined conditions; use format checking where dates matter. It cannot verify truth, evidence quality, identity/authority, safe handling, building compliance or user outcomes. No validation service or enforcement is installed merely by including the schema.
 
@@ -120,10 +124,10 @@ JSON Schema Draft 2020-12 can validate structure, enums and defined conditions; 
 
 Deliver the requested scoped review, draft finding register, action options, referral draft or change-impact summary with source identity, evidence limits and human decisions still needed. Keep source guidance, fictional examples, actual evidence, proposals and approvals distinguishable. Preserve complete AW prompts, scope, P/N/C meaning and source qualifications in retrieval; do not silently truncate a multi-part item.
 
-Use [public Double-FW routes](Related_Double_FW_Guidance.md) and local [review/handover guidance](Workspace_Review_and_Handover.md) for connected ownership, meeting setups and lifecycle matters. A link is not its contents. A future dataset export needs an explicit inventory including substantive JSON schema/example files; no Hugging Face workflow or exporter is installed at this revision.
+Use [public Double-FW routes](Related_Double_FW_Guidance.md) and local [review/handover guidance](Workspace_Review_and_Handover.md) for connected ownership, meeting setups and lifecycle matters. A link is not its contents. The repository has a [weekly Hugging Face workflow](.github/workflows/huggingface-sync.yml) and [explicit export inventory](huggingface/export-config.json). Retrieve the complete maintained guide as explanatory context and the canonical checklist prompts for exact wording. The two representations overlap; do not count them as independent evidence. The traceability and [historical editorial validation](Inclusive_Workplace_Design_Validation.md) documents are repository-only references and are deliberately excluded from dataset records. Schema and blank example retain their separate non-evidence resource roles. Export tooling does not install a workplace review or decision service.
 
 ## 13. Document control and maintenance
 
-This editorial version is for local adoption, not an employer approval or verified operational process. Preserve the original document date while recording editorial updates separately. Keep checklist, schema, example, README and agent instructions aligned and preserve AW IDs. Review affected assumptions after workspace, work-task, supplier, source, role or system changes or a reported barrier. Actual owners, approval and review dates must come from real decisions.
+This editorial version is for local adoption, not an employer approval or verified operational process. Preserve the original document date while recording editorial updates separately. Keep checklist, explanatory guide, traceability, schema, example, README and agent instructions aligned and preserve AW IDs. Review affected assumptions after workspace, work-task, supplier, source, role or system changes or a reported barrier. Actual owners, approval and review dates must come from real decisions.
 
-Check relative links/anchors, metadata, JSON structure, conditional rules and examples, privacy, rights and source status after changes. Keep test findings outside the repository unless explicitly requested. Report actual edits/checks and material limitations without claiming a professional site inspection, legal review or live deployment occurred.
+Check relative links/anchors, metadata, JSON structure, conditional rules and examples, privacy, rights and source status after changes. Keep test findings outside the repository unless explicitly requested. The historical editorial validation report is explicitly retained as a repository-only record; distinguish its dated checks from current CI results. Report actual edits/checks and material limitations without claiming a professional site inspection, legal review or live deployment occurred.
