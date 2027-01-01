@@ -12,6 +12,10 @@ SOURCE='Double-FW/Accessible-Workspaces-Checklist'
 TARGET='GarethFW/Accessible_Workspace_Design'
 MANAGED=('README.md','LICENSE','NOTICE.md','documents.jsonl','checklist_items.jsonl','record_resources.jsonl','provenance.json','record_schema.json')
 CONFIG='huggingface/export-config.json'
+WORKPLACE_GUIDE='Inclusive_Workplace_Design_Guide.md'
+TRACEABILITY='Inclusive_Workplace_Design_Traceability.md'
+EDITORIAL_VALIDATION='Inclusive_Workplace_Design_Validation.md'
+REPOSITORY_ONLY={TRACEABILITY,EDITORIAL_VALIDATION}
 
 def digest(data):return hashlib.sha256(data).hexdigest()
 def git(root,*args):return subprocess.check_output(['git','-C',str(root),*args])
@@ -35,7 +39,7 @@ def read_sources(root=ROOT):
     destination(cfg['destination_dataset'])
     paths=cfg['source_files']
     if not isinstance(paths,list) or len(paths)!=len(set(paths)) or not all(isinstance(p,str) for p in paths):raise ValueError('Source allowlist must contain unique paths.')
-    required_docs=set(['README.md', 'AGENTS.md', 'Accessible_Workspaces_Design_Checklist.md', 'Workspace_Review_and_Handover.md', 'Terminology_Alignment.md', 'Related_Double_FW_Guidance.md', 'NOTICE.md'])
+    required_docs=set(['README.md', 'AGENTS.md', 'Accessible_Workspaces_Design_Checklist.md', 'Workspace_Review_and_Handover.md', 'Terminology_Alignment.md', 'Related_Double_FW_Guidance.md', 'NOTICE.md', WORKPLACE_GUIDE])
     required_resources=set(['workspace-finding.schema.json', 'workspace-finding.example.json'])
     if not required_docs|required_resources|{'LICENSE'} <=set(paths):raise ValueError('Required guidance and record resources must remain included.')
     documents=cfg['document_files'];resources=cfg['resource_files']
@@ -44,8 +48,17 @@ def read_sources(root=ROOT):
     if any(a & b for i,a in enumerate(roles) for b in roles[i+1:]):raise ValueError('Source roles must not overlap.')
     if set(paths)!=set().union(*roles):raise ValueError('Every approved source needs an explicit export role.')
     if not required_docs<=set(documents) or set(resources)!=required_resources:raise ValueError('Keep guidance and the two record resources in their separate source classes.')
+    repository_only=cfg.get('repository_only_files')
+    if not isinstance(repository_only,list) or not all(isinstance(p,str) for p in repository_only) or len(repository_only)!=len(set(repository_only)) or set(repository_only)!=REPOSITORY_ONLY:
+        raise ValueError('Explicit repository-only classification must preserve the traceability and historical validation files.')
+    if set(repository_only)&set(paths):raise ValueError('Repository-only references must not be exported.')
+    for path in repository_only:
+        data,_=committed(root,path)
+        working=Path(root)/path
+        if not working.is_file() or working.is_symlink() or working.read_bytes()!=data:raise ValueError('Working repository-only reference differs from committed snapshot: '+path)
+        if any(x in data.decode('utf-8') for x in ['chatgpt.com/library?','account_id=personal','file_id=libfile_']):raise ValueError('Personal source-access locator in public repository reference: '+path)
     tracked=git(root,'ls-tree','-r','--name-only','-z','HEAD').decode().split('\0')
-    unclassified=[p for p in tracked if p and p not in paths and not p.startswith(('.github/','scripts/','tests/','huggingface/'))]
+    unclassified=[p for p in tracked if p and p not in paths and p not in repository_only and not p.startswith(('.github/','scripts/','tests/','huggingface/'))]
     if unclassified:raise ValueError('New committed content is not classified for export: '+', '.join(unclassified))
     texts={};manifest=[entry]
     for path in paths:

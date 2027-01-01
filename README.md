@@ -1,7 +1,7 @@
 ---
 title: "Accessible workspaces"
-version: "1.2.0"
-updated: "2026-11-22"
+version: "1.3.0"
+updated: "2027-01-01"
 owner: "Double FW Ltd"
 license: "MIT"
 language: "en-GB"
@@ -14,17 +14,21 @@ A practical design and operations resource for offices, production workrooms and
 
 ## Start here
 
-1. Read the [21-item checklist](Accessible_Workspaces_Design_Checklist.md) and identify the actual project, jurisdiction, building use, work tasks, stage and operating conditions.
-2. Use [review and handover guidance](Workspace_Review_and_Handover.md) to establish relevant roles, safe participation, interim access and verification. A manager coordinating support is not automatically the owner controlling a route or system.
-3. Record evidence and its limitations using the five review statuses and separate check results. The [record guide](Workspace_Review_and_Handover.md#record-progress-and-evidence-separately) explains the distinctions.
-4. If structured records are useful, use the [JSON Schema](workspace-finding.schema.json) and [blank illustrative example](workspace-finding.example.json). Null means unassigned, not approved or complete. Completed sensitive records belong outside this public repository.
-5. For AI assistance, read [AGENTS.md](AGENTS.md) and [terminology alignment](Terminology_Alignment.md). Revisit affected tasks after changes, reported barriers or implementation.
+1. Read the [Inclusive Workplace Design guide](Inclusive_Workplace_Design_Guide.md) for the rationale, design approaches, examples, responsibilities and evaluation methods. Use the [21-item checklist](Accessible_Workspaces_Design_Checklist.md) as the canonical AW register.
+2. Identify the actual project, jurisdiction, building use, work tasks, stage and operating conditions.
+3. Use [review and handover guidance](Workspace_Review_and_Handover.md) to establish relevant roles, safe participation, interim access and verification. A manager coordinating support is not automatically the owner controlling a route or system.
+4. Record evidence and its limitations using the five review statuses and separate check results. The [record guide](Workspace_Review_and_Handover.md#record-progress-and-evidence-separately) explains the distinctions.
+5. If structured records are useful, use the [JSON Schema](workspace-finding.schema.json) and [blank illustrative example](workspace-finding.example.json). Null means unassigned, not approved or complete. Completed sensitive records belong outside this public repository.
+6. For AI assistance, read [AGENTS.md](AGENTS.md) and [terminology alignment](Terminology_Alignment.md). Revisit affected tasks after changes, reported barriers or implementation.
 
 ## Repository contents
 
 | Resource | Purpose and status |
 | --- | --- |
 | [Accessible Workspaces Design Checklist](Accessible_Workspaces_Design_Checklist.md) | AW-01–AW-21 across orientation, routes, work/facilities, support and emergency/review considerations. |
+| [Inclusive Workplace Design guide](Inclusive_Workplace_Design_Guide.md) | Explanatory guidance: 20 chapters, all 21 AW requirements, examples and evaluation methods. |
+| [Requirements traceability](Inclusive_Workplace_Design_Traceability.md) | Original prompts and source mappings; repository-only reference, not separate requirements or training evidence. |
+| [Editorial validation](Inclusive_Workplace_Design_Validation.md) | Historical development checks and limitations; repository-only, not a current test certificate. |
 | [AGENTS.md](AGENTS.md) | Versioned agent guidance, scope/authority/privacy boundaries, evidence handling and outputs for local adoption. |
 | [Review and handover guidance](Workspace_Review_and_Handover.md) | Local delivery roles, progress/results, meeting/event setups, verification and review. |
 | [Finding schema](workspace-finding.schema.json) | JSON Schema Draft 2020-12 for local record structure and conditional requirements. It is not evidence or an installed validator. |
@@ -57,15 +61,17 @@ Use [related public Double-FW guidance](Related_Double_FW_Guidance.md) for broad
 
 ## Agent, retrieval and training use
 
-Retain whole AW prompts, context, evidence/authority limits, source revision and item IDs. Do not silently truncate a multi-part item or mistake the schema/example for completed employee evidence. The [Hugging Face dataset](https://huggingface.co/datasets/GarethFW/Accessible_Workspace_Design) is produced by the [weekly sync workflow](.github/workflows/huggingface-sync.yml), once its token is configured and the first run succeeds. It includes all seven maintained Markdown guidance files, the complete JSON Schema, the blank example and the unchanged MIT licence. Related public repository links remain in the source text; linked source bodies are not automatically imported.
+Retain whole AW prompts, context, evidence/authority limits, source revision and item IDs. Do not silently truncate a multi-part item or mistake the schema/example for completed employee evidence. The [Hugging Face dataset](https://huggingface.co/datasets/GarethFW/Accessible_Workspace_Design) is produced by the [weekly sync workflow](.github/workflows/huggingface-sync.yml), once its token is configured and the first run succeeds. It includes eight maintained Markdown guidance files, including the new guide, the complete JSON Schema, the blank example and the unchanged MIT licence. The traceability and historical validation documents remain on GitHub only; they are not exported as training records. Related public repository links remain in the source text; linked source bodies are not automatically imported.
 
-The dataset provides complete documents, 21 AW checklist prompts as an overlapping retrieval view, and separately labelled record resources. The blank example remains illustrative and unassessed. Source revisions and hashes accompany records. This does not install a model, retrieval service or operational validation service. See [setup and coverage](huggingface/SETUP.md) and the [explicit source inventory](huggingface/export-config.json). New substantive committed files, including nested files, stop export until explicitly classified; reserved implementation directories are excluded.
+The dataset provides complete documents, 21 AW checklist prompts as an overlapping retrieval view, and separately labelled record resources. The guide elaborates the same prompts; do not count guide, checklist or retrieval views as independent evidence. Retrieve the checklist for exact identifiers and wording, the guide for explanations, and the handover/schema for evidence workflows. The blank example remains illustrative and unassessed. Source revisions and hashes accompany records. This does not install a model, retrieval service or operational validation service. See [setup and coverage](huggingface/SETUP.md) and the [explicit source inventory](huggingface/export-config.json). New substantive committed files, including nested files, stop export until explicitly classified; reserved implementation directories and the two explicit repository-only editorial references are excluded.
 
 Keep personal, health, adjustment, identifying case information, credentials and confidential site/security details out of public content and datasets. Use actual approved restricted record arrangements; none is configured by this repository. A schema cannot verify that free text is non-identifying or that evidence/authority is genuine.
 
 ## Maintenance and licence
 
-Preserve AW-01–AW-21 and keep the checklist, agent guidance, schema, example, README and references consistent. Version changes, editorial checks, actual inspections and approvals are distinct; a merge or export does not renew evidence or adopt policy. MIT, copyright 2026 Double FW Ltd. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md); external works retain their rights.
+The [guidance validation workflow](.github/workflows/validate-workspace-guidance.yml) runs source checks, regression tests and a local export preview on pull requests and pushes to main, without publishing or requiring a Hugging Face token.
+
+Preserve AW-01–AW-21 and keep the checklist, explanatory guide, traceability, agent guidance, schema, example, README and references consistent. Historical validation retains its original scope; do not present it as a live test result. Version changes, editorial checks, actual inspections and approvals are distinct; a merge or export does not renew evidence or adopt policy. MIT, copyright 2026 Double FW Ltd. See [LICENSE](LICENSE) and [NOTICE](NOTICE.md); external works retain their rights.
 
 ## About the author
 
